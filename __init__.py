@@ -64,37 +64,37 @@ class BSAI_VideoMerge(io.ComfyNode):
     def define_schema(cls):
         return io.Schema(
             node_id="BSAI_VideoMerge",
-            display_name="BSAI 视频合并",
-            search_aliases=["BSAI merge video", "BSAI 视频拼接", "concatenate", "视频合并"],
-            category="BSAI/视频",
-            description="将多个视频按顺序合并为一个视频。默认 2 个输入端，连接后自动新增更多端口。",
+            display_name="BSAI Video Merge",
+            search_aliases=["BSAI merge video", "BSAI video concatenate", "concatenate", "video merge"],
+            category="BSAI/Video",
+            description="Merge multiple videos in order into one video. 2 input ports by default; more ports are added automatically after connections.",
             inputs=[
                 io.Autogrow.Input(
                     "videos",
                     template=io.Autogrow.TemplatePrefix(
-                        io.Video.Input("video", tooltip="要合并的视频片段。按输入顺序拼接。"),
+                        io.Video.Input("video", tooltip="Video clip to merge. Clips are concatenated in input order."),
                         prefix="video",
                         min=2,
                         max=100,
                     ),
-                    tooltip="要合并的视频片段，按连接顺序依次拼接。连接 video2 后会自动出现 video3，以此类推。",
+                    tooltip="Video clips to merge, concatenated in connection order. After connecting video2, video3 appears automatically, and so on.",
                 ),
                 io.Combo.Input(
                     "codec",
                     options=Types.VideoCodec.as_input(),
                     default="auto",
                     advanced=True,
-                    tooltip="输出视频编码。Auto 自动选择；已编码视频在兼容时保持原编码不变。",
+                    tooltip="Output video codec. Auto selects automatically; already-encoded videos keep their original codec when compatible.",
                 ),
             ],
             outputs=[
                 io.Video.Output(
                     "video",
-                    tooltip="合并后的视频。",
+                    tooltip="The merged video.",
                 ),
                 io.Int.Output(
                     "total_frames",
-                    tooltip="合并后视频的总帧数。",
+                    tooltip="Total frame count of the merged video.",
                 ),
             ],
             is_input_list=True,
@@ -106,7 +106,7 @@ class BSAI_VideoMerge(io.ComfyNode):
         video_list = [video for group in videos.values() for video in group]
 
         if len(video_list) == 0:
-            raise ValueError("BSAI 视频合并：至少需要连接一个视频输入。")
+            raise ValueError("BSAI Video Merge: at least one video input must be connected.")
 
         def _get_hw(v):
             """从 video components 中正确提取 (height, width)，兼容 (B,C,H,W) 和 (B,H,W,C)。"""

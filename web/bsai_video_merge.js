@@ -118,13 +118,13 @@ function createFrameSelector(node) {
     modeRow.className = "bsai-framesel-row";
     const modeLabel = document.createElement("span");
     modeLabel.className = "bsai-framesel-label";
-    modeLabel.textContent = "帧选择";
+    modeLabel.textContent = "Frame Select";
     const modeBadge = document.createElement("span");
     modeBadge.className = "bsai-framesel-mode";
-    modeBadge.textContent = "已启用";
+    modeBadge.textContent = "Enabled";
     const modeInfo = document.createElement("span");
     modeInfo.className = "bsai-framesel-info";
-    modeInfo.textContent = "在上方拖动预览帧定位";
+    modeInfo.textContent = "Drag the preview frame above to position";
     modeRow.appendChild(modeLabel);
     modeRow.appendChild(modeBadge);
     modeRow.appendChild(modeInfo);
@@ -135,25 +135,25 @@ function createFrameSelector(node) {
 
     const prevBtn = document.createElement("button");
     prevBtn.className = "bsai-framesel-btn";
-    prevBtn.textContent = "◀ 上一帧";
-    prevBtn.title = "上一帧 (快捷键: ←)";
+    prevBtn.textContent = "◀ Prev Frame";
+    prevBtn.title = "Previous frame (shortcut: ←)";
 
     const frameInput = document.createElement("input");
     frameInput.type = "number";
     frameInput.className = "bsai-framesel-input";
     frameInput.min = "0";
     frameInput.value = frameIdxWidget.value || 0;
-    frameInput.title = "当前帧索引（从0开始）";
+    frameInput.title = "Current frame index (0-based)";
 
     const nextBtn = document.createElement("button");
     nextBtn.className = "bsai-framesel-btn";
-    nextBtn.textContent = "下一帧 ▶";
-    nextBtn.title = "下一帧 (快捷键: →)";
+    nextBtn.textContent = "Next Frame ▶";
+    nextBtn.title = "Next frame (shortcut: →)";
 
     const gotoBtn = document.createElement("button");
     gotoBtn.className = "bsai-framesel-btn";
-    gotoBtn.textContent = "跳转";
-    gotoBtn.title = "跳转到指定帧";
+    gotoBtn.textContent = "Go";
+    gotoBtn.title = "Jump to the specified frame";
 
     inputRow.appendChild(prevBtn);
     inputRow.appendChild(frameInput);
@@ -167,10 +167,10 @@ function createFrameSelector(node) {
     function updateModeBadge() {
         const mode = modeWidget ? modeWidget.value : "输出完整视频";
         if (mode === "输出选中单帧") {
-            modeBadge.textContent = "单帧模式";
+            modeBadge.textContent = "Single Frame Mode";
             modeBadge.classList.remove("off");
         } else {
-            modeBadge.textContent = "完整视频";
+            modeBadge.textContent = "Full Video";
             modeBadge.classList.add("off");
         }
     }
